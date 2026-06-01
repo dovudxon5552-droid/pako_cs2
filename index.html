@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PAKO CS2 — Crosshair, CFG, Pro Sozlamalar</title>
+  <meta name="description" content="Eng yaxshi CS2 crosshair kodlari, FPS boost, CFG fayllar va pro o'yinchilar sozlamalari.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#" class="logo">
+        <span class="logo__icon"><i class="fa-solid fa-person-rifle"></i></span>
+        <span class="logo__text">PAKO <span class="text-orange">CS2</span></span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Asosiy menyu">
+        <ul class="nav__list">
+          <li><a href="#home" class="nav__link nav__link--active">HOME</a></li>
+          <li><a href="#crosshair" class="nav__link">CROSSHAIR</a></li>
+          <li><a href="#fps" class="nav__link">FPS BOOST</a></li>
+          <li><a href="#cfg" class="nav__link">CFG FILES</a></li>
+          <li><a href="#pro" class="nav__link">PRO SETTINGS</a></li>
+          <li><a href="#buy-pro" class="nav__link nav__link--pro">PRO SOTIB OLISH</a></li>
+          <li class="nav__dropdown">
+            <button type="button" class="nav__link nav__dropdown-btn" id="toolsDropdownBtn" aria-expanded="false" aria-haspopup="true">
+              TOOLS <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <ul class="nav__dropdown-menu" id="toolsDropdownMenu">
+              <li><a href="#tools" class="nav__dropdown-link">Sensitivity Calculator</a></li>
+              <li><a href="#tools" class="nav__dropdown-link">FOV Calculator</a></li>
+              <li><a href="#tools" class="nav__dropdown-link">Crosshair Generator</a></li>
+              <li><a href="#tools" class="nav__dropdown-link">Launch Options</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="header__actions">
+        <button type="button" class="btn-icon" id="searchBtn" aria-label="Qidiruv">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+        <button type="button" class="btn btn--pro-header" id="openProBtn">
+          <i class="fa-solid fa-crown"></i><span class="btn__label"> PRO</span>
+        </button>
+        <button type="button" class="btn btn--login" id="loginBtn" aria-label="Kirish">
+          <i class="fa-solid fa-user"></i><span class="btn__label"> LOGIN</span>
+        </button>
+        <button type="button" class="hamburger" id="hamburger" aria-label="Menyuni ochish" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Search overlay -->
+  <div class="search-overlay" id="searchOverlay" hidden>
+    <div class="search-overlay__box">
+      <input type="search" class="search-overlay__input" id="searchInput" placeholder="Crosshair, CFG, o'yinchilar..." autocomplete="off">
+      <button type="button" class="search-overlay__close" id="searchClose" aria-label="Yopish">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <div class="search-overlay__results" id="searchResults"></div>
+  </div>
+
+  <!-- Login modal -->
+  <div class="modal" id="loginModal" hidden>
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__content" role="dialog" aria-labelledby="loginTitle">
+      <button type="button" class="modal__close" data-close-modal aria-label="Yopish"><i class="fa-solid fa-xmark"></i></button>
+      <h2 id="loginTitle" class="modal__title">Kirish</h2>
+      <form class="modal__form" id="loginForm">
+        <label>
+          <span>Email yoki foydalanuvchi</span>
+          <input type="text" name="user" required placeholder="username@email.com">
+        </label>
+        <label>
+          <span>Parol</span>
+          <input type="password" name="password" required placeholder="••••••••">
+        </label>
+        <button type="submit" class="btn btn--primary btn--block">KIRISH</button>
+      </form>
+      <p class="modal__hint">Demo rejim — haqiqiy autentifikatsiya yo'q.</p>
+    </div>
+  </div>
+
+  <!-- PRO sotib olish -->
+  <div class="modal modal--wide" id="proModal" hidden>
+    <div class="modal__backdrop" data-close-pro-modal></div>
+    <div class="modal__content modal__content--pro" role="dialog" aria-labelledby="proModalTitle">
+      <button type="button" class="modal__close" data-close-pro-modal aria-label="Yopish"><i class="fa-solid fa-xmark"></i></button>
+      <div class="pro-modal__head">
+        <i class="fa-solid fa-crown"></i>
+        <h2 id="proModalTitle">PRO versiyani oching</h2>
+        <p>Eksklyuziv cheat kodlar va maxsus CFG lar</p>
+        <p class="pro-modal__price">25 000 <span>so'm / oy</span></p>
+      </div>
+
+      <div class="pro-tabs" role="tablist">
+        <button type="button" class="pro-tabs__btn pro-tabs__btn--active" data-pro-tab="pay" role="tab" aria-selected="true">
+          <i class="fa-solid fa-credit-card"></i> To'lov
+        </button>
+        <button type="button" class="pro-tabs__btn" data-pro-tab="social" role="tab" aria-selected="false">
+          <i class="fa-solid fa-users"></i> Obuna (bepul)
+        </button>
+      </div>
+
+      <!-- To'lov -->
+      <div class="pro-panel" id="proPanelPay" role="tabpanel">
+        <p class="pro-panel__hint">Humo yoki Uzcard tanlang, keyin ko'rsatilgan kartaga to'lov qiling.</p>
+        <div class="pay-methods">
+          <button type="button" class="pay-method" data-pay="humo">
+            <span class="pay-method__logo pay-method__logo--humo">HUMO</span>
+          </button>
+          <button type="button" class="pay-method" data-pay="uzcard">
+            <span class="pay-method__logo pay-method__logo--uzcard">UZCARD</span>
+          </button>
+        </div>
+
+        <div class="card-box" id="cardBox" hidden>
+          <p class="card-box__label">To'lov uchun karta raqami (<span id="cardTypeLabel">—</span>):</p>
+          <div class="card-box__number" id="cardNumber">6262 9200 9107 7528</div>
+          <button type="button" class="btn btn--outline btn--sm" id="copyCardBtn">
+            <i class="fa-regular fa-copy"></i> NUSXALASH
+          </button>
+          <p class="card-box__summa">Summa: <strong>25 000 so'm</strong></p>
+        </div>
+
+        <label class="pro-check" id="payCheckLabel" hidden>
+          <input type="checkbox" id="confirmPayment">
+          <span>Men yuqoridagi kartaga pul o'tkazdim</span>
+        </label>
+        <p class="pro-warn" id="payWarn">Avval to'lov usulini tanlang va pul o'tkazganingizni belgilang.</p>
+        <button type="button" class="btn btn--primary btn--block pro-verify-btn" id="verifyPaymentBtn" disabled>
+          <i class="fa-solid fa-shield-halved"></i> TO'LOVNI TEKSHIRISH
+        </button>
+      </div>
+
+      <!-- Obuna -->
+      <div class="pro-panel" id="proPanelSocial" hidden role="tabpanel">
+        <p class="pro-panel__hint">Telegram va Instagram sahifalariga kirib <strong>obuna bo'ling</strong>, so'ng qaytib tekshiring.</p>
+        <div class="social-steps">
+          <div class="social-step" id="stepTelegram">
+            <div class="social-step__info">
+              <i class="fa-brands fa-telegram"></i>
+              <div>
+                <strong>Telegram</strong>
+                <small>@PAKOCS2</small>
+              </div>
+            </div>
+            <a href="https://t.me/PAKOCS2" target="_blank" rel="noopener noreferrer" class="btn btn--telegram btn--sm" id="proTelegramBtn">
+              Ochish
+            </a>
+            <span class="social-step__status" id="statusTelegram" aria-live="polite">Kutilmoqda</span>
+          </div>
+          <div class="social-step" id="stepInstagram">
+            <div class="social-step__info">
+              <i class="fa-brands fa-instagram"></i>
+              <div>
+                <strong>Instagram</strong>
+                <small>@17.zovax</small>
+              </div>
+            </div>
+            <a href="https://www.instagram.com/17.zovax?igsh=bmI0ODVrdjcydDQ3" target="_blank" rel="noopener noreferrer" class="btn btn--instagram btn--sm" id="proInstagramBtn">
+              Ochish
+            </a>
+            <span class="social-step__status" id="statusInstagram" aria-live="polite">Kutilmoqda</span>
+          </div>
+        </div>
+        <p class="pro-warn" id="socialWarn">Ikkala tarmoqni ham ochib obuna bo'ling, keyin tekshiring.</p>
+        <button type="button" class="btn btn--primary btn--block pro-verify-btn" id="verifySocialBtn" disabled>
+          <i class="fa-solid fa-shield-halved"></i> OBUNANI TEKSHIRISH
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRO kodlar oynasi -->
+  <div class="modal modal--wide" id="proUnlockModal" hidden>
+    <div class="modal__backdrop" data-close-unlock-modal></div>
+    <div class="modal__content modal__content--pro" role="dialog" aria-labelledby="proUnlockTitle">
+      <button type="button" class="modal__close" data-close-unlock-modal aria-label="Yopish"><i class="fa-solid fa-xmark"></i></button>
+      <div class="pro-unlock__head">
+        <i class="fa-solid fa-unlock"></i>
+        <h2 id="proUnlockTitle">PRO KODLAR — MUVAFFAQIYATLI!</h2>
+        <p>Quyidagi kodlarni CS2 konsoliga yopishtiring (`` ` `` tugmasi)</p>
+      </div>
+      <div class="pro-codes" id="proCodesList"></div>
+      <button type="button" class="btn btn--outline btn--block" data-close-unlock-modal>Yopish</button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="hero__bg"></div>
+      <div class="hero__overlay"></div>
+      <div class="container hero__content">
+        <span class="hero__badge"><span class="hero__badge-dot"></span> CS2 • Bepul resurslar</span>
+        <p class="hero__eyebrow">WELCOME TO</p>
+        <h1 class="hero__title">PAKO <span class="hero__title-accent">CS2</span></h1>
+        <p class="hero__desc">
+          Eng yaxshi crosshair kodlari, FPS oshirish buyruqlari, pro o'yinchilar sozlamalari va CFG fayllar — barchasi bir joyda!
+        </p>
+        <div class="hero__buttons">
+          <a href="#features" class="btn btn--primary">
+            <i class="fa-solid fa-rocket"></i> BOSHLASH
+          </a>
+          <a href="#pro" class="btn btn--outline">
+            <i class="fa-solid fa-crown"></i> PRO SOZLAMALAR
+          </a>
+        </div>
+        <div class="hero__tags">
+          <span><i class="fa-solid fa-crosshairs"></i> Crosshair</span>
+          <span><i class="fa-solid fa-bolt"></i> FPS Boost</span>
+          <span><i class="fa-solid fa-file-code"></i> CFG</span>
+        </div>
+      </div>
+      <a href="#features" class="hero__scroll" aria-label="Pastga">
+        <span></span>
+      </a>
+    </section>
+
+    <!-- Features -->
+    <section class="section features reveal" id="features">
+      <div class="container">
+        <p class="section__label">Asosiy bo'limlar</p>
+        <div class="features__grid">
+          <a href="#crosshair" class="feature-card">
+            <div class="feature-card__icon"><i class="fa-solid fa-crosshairs"></i></div>
+            <h3 class="feature-card__title">CROSSHAIR CODES</h3>
+            <p class="feature-card__desc">Pro o'yinchilarning eng mashhur nishon kodlari</p>
+            <span class="feature-card__arrow"><i class="fa-solid fa-arrow-right"></i></span>
+          </a>
+          <a href="#fps" class="feature-card">
+            <div class="feature-card__icon"><i class="fa-solid fa-gauge-high"></i></div>
+            <h3 class="feature-card__title">FPS BOOST</h3>
+            <p class="feature-card__desc">FPS ni oshirish uchun buyruqlar va sozlamalar</p>
+            <span class="feature-card__arrow"><i class="fa-solid fa-arrow-right"></i></span>
+          </a>
+          <a href="#cfg" class="feature-card">
+            <div class="feature-card__icon"><i class="fa-solid fa-file-code"></i></div>
+            <h3 class="feature-card__title">CFG FILES</h3>
+            <p class="feature-card__desc">Pro o'yinchilarning to'liq config fayllari</p>
+            <span class="feature-card__arrow"><i class="fa-solid fa-arrow-right"></i></span>
+          </a>
+          <a href="#pro" class="feature-card">
+            <div class="feature-card__icon"><i class="fa-solid fa-crown"></i></div>
+            <h3 class="feature-card__title">PRO SETTINGS</h3>
+            <p class="feature-card__desc">Sensitivity, DPI, resolution va boshqalar</p>
+            <span class="feature-card__arrow"><i class="fa-solid fa-arrow-right"></i></span>
+          </a>
+          <a href="#tools" class="feature-card">
+            <div class="feature-card__icon"><i class="fa-solid fa-wrench"></i></div>
+            <h3 class="feature-card__title">TOOLS</h3>
+            <p class="feature-card__desc">Kalkulyatorlar va foydali vositalar</p>
+            <span class="feature-card__arrow"><i class="fa-solid fa-arrow-right"></i></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FPS Boost (anchor section) -->
+    <section class="section section--compact reveal" id="fps">
+      <div class="container">
+        <div class="info-banner">
+          <i class="fa-solid fa-bolt"></i>
+          <div>
+            <h2>FPS BOOST</h2>
+            <p>Quyidagi launch options ni Steam → CS2 → Properties → Launch Options ga qo'shing:</p>
+            <code class="info-banner__code" id="launchOptions">-high -threads 8 -novid -nojoy +fps_max 0</code>
+            <button type="button" class="btn btn--sm btn--primary" data-copy="#launchOptions">NUSXALASH</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trending Crosshairs -->
+    <section class="section reveal" id="crosshair">
+      <div class="container">
+        <p class="section__label">Trend</p>
+        <div class="section__header">
+          <h2 class="section__title">
+            <i class="fa-solid fa-fire text-orange"></i>
+            TRENDING CROSSHAIR CODES
+          </h2>
+          <a href="#" class="section__link" id="seeAllCrosshair">HAMMASINI KO'RISH <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="crosshair-grid" id="crosshairGrid"></div>
+      </div>
+    </section>
+
+    <!-- CFG Files -->
+    <section class="section reveal" id="cfg">
+      <div class="container">
+        <p class="section__label">Yuklab olish</p>
+        <div class="section__header">
+          <h2 class="section__title">
+            <i class="fa-solid fa-folder-open text-orange"></i>
+            POPULAR CFG FILES
+          </h2>
+          <a href="#" class="section__link">HAMMASINI KO'RISH <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="cfg-list" id="cfgList"></div>
+      </div>
+    </section>
+
+    <!-- Pro Settings -->
+    <section class="section reveal" id="pro">
+      <div class="container">
+        <p class="section__label">Pro daraja</p>
+        <div class="section__header">
+          <h2 class="section__title">
+            <i class="fa-solid fa-crown text-orange"></i>
+            PRO SETTINGS
+          </h2>
+        </div>
+        <div class="pro-table-wrap">
+          <table class="pro-table">
+            <thead>
+              <tr>
+                <th>O'yinchilar</th>
+                <th>DPI</th>
+                <th>Sensitivity</th>
+                <th>eDPI</th>
+                <th>Resolution</th>
+              </tr>
+            </thead>
+            <tbody id="proTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tools -->
+    <section class="section reveal" id="tools">
+      <div class="container">
+        <p class="section__label">Vositalar</p>
+        <div class="section__header">
+          <h2 class="section__title">
+            <i class="fa-solid fa-screwdriver-wrench text-orange"></i>
+            TOOLS &amp; CALCULATORS
+          </h2>
+        </div>
+        <div class="tools-grid">
+          <article class="tool-card" data-tool="sensitivity">
+            <h3>Sensitivity Calculator</h3>
+            <p>DPI va sens o'rtasida hisoblash</p>
+            <button type="button" class="tool-card__btn" aria-label="Ochish"><i class="fa-solid fa-arrow-right"></i></button>
+          </article>
+          <article class="tool-card" data-tool="fov">
+            <h3>FOV Calculator</h3>
+            <p>FOV va aspect ratio hisoblash</p>
+            <button type="button" class="tool-card__btn" aria-label="Ochish"><i class="fa-solid fa-arrow-right"></i></button>
+          </article>
+          <article class="tool-card" data-tool="crosshair-gen">
+            <h3>Crosshair Generator</h3>
+            <p>O'zingizning nishoningizni yarating</p>
+            <button type="button" class="tool-card__btn" aria-label="Ochish"><i class="fa-solid fa-arrow-right"></i></button>
+          </article>
+          <article class="tool-card" data-tool="resolution">
+            <h3>Resolution Changer</h3>
+            <p>Stretched va native resolution</p>
+            <button type="button" class="tool-card__btn" aria-label="Ochish"><i class="fa-solid fa-arrow-right"></i></button>
+          </article>
+          <article class="tool-card" data-tool="launch">
+            <h3>Launch Options Builder</h3>
+            <p>Launch options yig'uvchi</p>
+            <button type="button" class="tool-card__btn" aria-label="Ochish"><i class="fa-solid fa-arrow-right"></i></button>
+          </article>
+        </div>
+
+        <!-- Sensitivity calculator panel -->
+        <div class="calc-panel" id="calcPanel" hidden>
+          <h3 id="calcPanelTitle">Sensitivity Calculator</h3>
+          <div class="calc-panel__body" id="calcPanelBody"></div>
+          <button type="button" class="btn btn--outline btn--sm" id="calcPanelClose">Yopish</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRO Sotib olish -->
+    <section class="section reveal" id="buy-pro">
+      <div class="container">
+        <p class="section__label">Premium</p>
+        <div class="pro-shop">
+          <div class="pro-shop__content">
+            <span class="pro-shop__badge"><i class="fa-solid fa-crown"></i> PRO</span>
+            <h2>PRO versiyani sotib oling</h2>
+            <p>Maxsus cheat kodlar, yashirin CFG, FPS+ bindlar va pro crosshairlar — faqat PRO a'zolar uchun.</p>
+            <ul class="pro-shop__list">
+              <li><i class="fa-solid fa-check"></i> 15+ eksklyuziv konsol kodlari</li>
+              <li><i class="fa-solid fa-check"></i> Maxsus aim va movement bindlar</li>
+              <li><i class="fa-solid fa-check"></i> Premium CFG paketi</li>
+            </ul>
+            <p class="pro-shop__price">25 000 <span>so'm / oy</span></p>
+            <button type="button" class="btn btn--primary btn--lg" id="buyProSectionBtn">
+              <i class="fa-solid fa-cart-shopping"></i> PRO SOTIB OLISH
+            </button>
+            <p class="pro-shop__alt">yoki Telegram + Instagram obunasi orqali <strong>bepul</strong> oching</p>
+          </div>
+          <div class="pro-shop__visual" aria-hidden="true">
+            <div class="pro-shop__card-preview">
+              <i class="fa-solid fa-lock"></i>
+              <span>PRO KODLAR</span>
+              <small>To'lov yoki obuna kerak</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Follow CTA -->
+    <section class="follow reveal">
+      <div class="container follow__inner">
+        <div class="follow__text">
+          <h2>Yangiliklarni o'tkazib yubormang</h2>
+          <p>Telegram va Instagramda yangi crosshair va CFG lar</p>
+        </div>
+        <div class="follow__btns">
+          <a href="https://t.me/PAKOCS2" target="_blank" rel="noopener noreferrer" class="btn btn--telegram">
+            <i class="fa-brands fa-telegram"></i> @PAKOCS2
+          </a>
+          <a href="https://www.instagram.com/17.zovax?igsh=bmI0ODVrdjcydDQ3" target="_blank" rel="noopener noreferrer" class="btn btn--instagram">
+            <i class="fa-brands fa-instagram"></i> @17.zovax
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button type="button" class="back-top" id="backTop" aria-label="Yuqoriga" hidden>
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="#" class="logo logo--sm">
+          <span class="logo__icon"><i class="fa-solid fa-person-rifle"></i></span>
+          <span class="logo__text">PAKO <span class="text-orange">CS2</span></span>
+        </a>
+        <p class="footer__copy">&copy; 2026 PAKO CS2. Barcha huquqlar himoyalangan.</p>
+      </div>
+      <div class="footer__social">
+        <p class="footer__social-title">Ijtimoiy tarmoqlar</p>
+        <div class="footer__social-links">
+          <a href="https://t.me/PAKOCS2" target="_blank" rel="noopener noreferrer" class="social-link social-link--telegram">
+            <i class="fa-brands fa-telegram"></i>
+            <span>
+              <strong>Telegram</strong>
+              <small>@PAKOCS2</small>
+            </span>
+          </a>
+          <a href="https://www.instagram.com/17.zovax?igsh=bmI0ODVrdjcydDQ3" target="_blank" rel="noopener noreferrer" class="social-link social-link--instagram">
+            <i class="fa-brands fa-instagram"></i>
+            <span>
+              <strong>Instagram</strong>
+              <small>@17.zovax</small>
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/pro.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
